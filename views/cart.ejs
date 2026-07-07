@@ -1,0 +1,41 @@
+<h1>Keranjang Belanja 🛒</h1>
+
+<% if (cart.length === 0) { %>
+  <div class="empty-state">
+    <div class="emoji">🛒</div>
+    <p>Keranjangmu masih kosong.</p>
+    <a href="/" class="btn btn-primary">Mulai Belanja</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap" style="padding: 8px 20px;">
+    <% cart.forEach(item => { %>
+      <div class="cart-row">
+        <div>
+          <strong><%= item.name %></strong><br>
+          <span style="color:#6b6b6b; font-size:13px;">Rp <%= item.price.toLocaleString('id-ID') %> / item</span>
+        </div>
+        <form action="/cart/update/<%= item.product_id %>" method="POST" style="display:flex; gap:8px; align-items:center;">
+          <input type="number" name="qty" value="<%= item.qty %>" min="1" class="qty-input">
+          <button type="submit" class="btn btn-outline btn-sm">Update</button>
+        </form>
+        <div style="font-weight:700;">Rp <%= (item.price * item.qty).toLocaleString('id-ID') %></div>
+        <form action="/cart/remove/<%= item.product_id %>" method="POST">
+          <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="cart-total">
+    <span>Total Belanja</span>
+    <span>Rp <%= total.toLocaleString('id-ID') %></span>
+  </div>
+
+  <form action="/checkout" method="POST" style="margin-top:20px;">
+    <div class="form-group">
+      <label>Alamat Pengiriman</label>
+      <textarea name="address" placeholder="Tulis alamat lengkap pengiriman..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-orange btn-block">Checkout Sekarang</button>
+  </form>
+<% } %>

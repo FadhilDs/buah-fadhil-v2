@@ -1,0 +1,19 @@
+<div class="auth-wrap">
+  <h2>Masuk ke Buah Fadhil</h2>
+  <div class="demo-hint">
+    Akun demo — Admin: <strong>admin@buahfadhil.com</strong> / admin123<br>
+    Akun demo — User: <strong>user@buahfadhil.com</strong> / user123
+  </div>
+  <form action="/login" method="POST">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" value="<%= old.email || '' %>" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Login</button>
+  </form>
+  <div class="auth-switch">Belum punya akun? <a href="/register">Daftar di sini</a></div>
+</div>

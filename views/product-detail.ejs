@@ -1,0 +1,31 @@
+<div style="display:flex; gap:32px; flex-wrap:wrap;">
+  <div style="flex:1; min-width:260px;">
+    <div class="product-img" style="height:280px; border-radius:16px; font-size:100px; overflow:hidden;">
+      <% if (product.image) { %>
+        <img src="/img/<%= product.image %>" alt="<%= product.name %>" style="width:100%; height:100%; object-fit:cover;">
+      <% } else { %>
+        🍎
+      <% } %>
+    </div>
+  </div>
+  <div style="flex:1; min-width:280px;">
+    <span class="product-cat"><%= product.category %></span>
+    <h1 style="margin:10px 0;"><%= product.name %></h1>
+    <div class="product-price" style="font-size:26px;">Rp <%= product.price.toLocaleString('id-ID') %> / <%= product.unit %></div>
+    <p style="color:#6b6b6b;"><%= product.stock > 0 ? `Stok tersedia: ${product.stock} ${product.unit}` : 'Stok habis' %></p>
+    <p><%= product.description %></p>
+
+    <% if (currentUser && currentUser.role !== 'admin' && product.stock > 0) { %>
+      <form action="/cart/add/<%= product.id %>" method="POST" style="display:flex; gap:10px; align-items:center; margin-top:20px;">
+        <input type="number" name="qty" value="1" min="1" max="<%= product.stock %>" class="qty-input">
+        <button type="submit" class="btn btn-primary">Tambah ke Keranjang</button>
+      </form>
+    <% } else if (!currentUser) { %>
+      <a href="/login" class="btn btn-primary" style="margin-top:20px;">Login untuk membeli</a>
+    <% } %>
+
+    <div style="margin-top:24px;">
+      <a href="/" class="btn btn-outline btn-sm">&larr; Kembali ke Katalog</a>
+    </div>
+  </div>
+</div>

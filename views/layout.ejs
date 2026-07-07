@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buah Fadhil - Toko Buah Segar Online</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand"><span class="emoji">🍉</span> Buah Fadhil</a>
+    <div class="nav-links">
+      <a href="/">Katalog</a>
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin/dashboard">Dashboard Admin</a>
+        <% } else { %>
+          <a href="/cart">Keranjang</a>
+          <a href="/orders">Pesanan Saya</a>
+        <% } %>
+        <span>Halo, <strong><%= currentUser.name %></strong></span>
+        <form action="/logout" method="POST" style="display:inline">
+          <button type="submit" class="cta">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register" class="cta">Daftar</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <div class="container">
+    <% if (messages.success && messages.success.length) { %>
+      <div class="flash success"><%= messages.success.join(' ') %></div>
+    <% } %>
+    <% if (messages.error && messages.error.length) { %>
+      <div class="flash error"><%= messages.error.join(' ') %></div>
+    <% } %>
+    <%- body %>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 Buah Fadhil — Toko Buah Segar Online. Dibuat untuk UAS Pemrograman Web 2.
+  </div>
+</body>
+</html>

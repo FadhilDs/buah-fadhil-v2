@@ -1,0 +1,38 @@
+<div class="admin-wrap">
+  <%- include('../partials/admin-sidebar', { active: 'orders' }) %>
+  <div class="admin-main">
+    <h1>Kelola Pesanan</h1>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Ubah Status</th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+            <tr>
+              <td><a href="/orders/<%= o.id %>">#<%= o.id %></a></td>
+              <td><%= o.customer_name %><br><span style="color:#888; font-size:12px;"><%= o.customer_email %></span></td>
+              <td>Rp <%= o.total.toLocaleString('id-ID') %></td>
+              <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+              <td><%= o.created_at %></td>
+              <td>
+                <form action="/admin/orders/<%= o.id %>/status" method="POST" style="display:flex; gap:6px;">
+                  <select name="status">
+                    <% ['menunggu','diproses','dikirim','selesai','dibatalkan'].forEach(s => { %>
+                      <option value="<%= s %>" <%= o.status === s ? 'selected' : '' %>><%= s %></option>
+                    <% }) %>
+                  </select>
+                  <button type="submit" class="btn btn-outline btn-sm">Update</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (orders.length === 0) { %>
+            <tr><td colspan="6">Belum ada pesanan.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

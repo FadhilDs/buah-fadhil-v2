@@ -1,0 +1,28 @@
+<h1>Pesanan Saya 📦</h1>
+
+<% if (orders.length === 0) { %>
+  <div class="empty-state">
+    <div class="emoji">📦</div>
+    <p>Kamu belum punya pesanan.</p>
+    <a href="/" class="btn btn-primary">Mulai Belanja</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#Pesanan</th><th>Tanggal</th><th>Total</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(o => { %>
+          <tr>
+            <td>#<%= o.id %></td>
+            <td><%= o.created_at %></td>
+            <td>Rp <%= o.total.toLocaleString('id-ID') %></td>
+            <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+            <td><a href="/orders/<%= o.id %>" class="btn btn-outline btn-sm">Detail</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
